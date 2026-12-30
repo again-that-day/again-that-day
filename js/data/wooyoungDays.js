@@ -58,7 +58,7 @@
     'san-leave1': slot('san-leave1', '1회차 하교 준비, 노을빛 교실', { fallback: 'san-seat1' }),
     'san-way1':   slot('san-way1',   '1회차 하굣길, 함께 걸을 때', { fallback: 'san-walk1-uniform' }),
     'san-door1':  slot('san-door1',  '1회차 최산의 집 앞, 헤어질 때', { fallback: 'san-walk1-uniform' }),
-    'san-door1-back': slot('san-door1-back', '1회차 최산의 집 앞, 들어가는 뒷모습', { quiet: true }),
+    'san-door1-back': slot('san-door1-back', '1회차 최산의 집 앞, 들어가는 뒷모습', { quiet: true, ready: true }),
     'san-day2-a': slot('san-day2-a', '1회차 2일째 A, 조용한 곳에서 털어놓을 때', { fallback: 'san-seat1' }),
     'san-day2-b': slot('san-day2-b', '1회차 2일째 B, 말을 고르며 망설일 때', { fallback: 'san-seat1-listen' }),
     'san-happy': slot('san-happy', '해피엔딩, 다시 함께 걷는 아침', { quiet: true, fallback: 'san-walk1-uniform' }),

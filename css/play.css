@@ -221,3 +221,16 @@
   .cast-slot:is([data-id^="san-store1-cake"],[data-id^="san-store1-coffee"],[data-id^="san-store1-mochi"],[data-id^="san-store1-saltbread"],[data-id^="san-store1-bananamilk"],[data-id="san-store1-ice"],[data-id="san-store1-smile"]):not(.empty){width:min(51cqw,112cqh);max-width:51cqw;height:83cqh;margin-left:34cqw}
   .play:has(.cast-slot:is([data-id^="san-store1-cake"],[data-id^="san-store1-coffee"],[data-id^="san-store1-mochi"],[data-id^="san-store1-saltbread"],[data-id^="san-store1-bananamilk"],[data-id="san-store1-ice"],[data-id="san-store1-smile"])) .hud{max-width:38cqw}
 }
+/* 뒷모습 세 장: 잘린 아랫부분이 보이지 않게 화면 바닥에 붙인다. 작아지며 멀어질 때도 바닥을 기준으로 줄어든다 */
+.cast-slot:is([data-id="san-door1-back"],[data-id="san-back"],[data-id="wooyoung-back"]):not(.empty){--back-h:88cqh;width:auto;max-width:none;height:var(--back-h);margin:0 0 -1.2cqh;align-items:flex-end;transform-origin:50% 100%}
+.cast-slot:is([data-id="san-door1-back"],[data-id="san-back"],[data-id="wooyoung-back"]) img{flex-shrink:0;height:100%;width:auto;max-width:none;max-height:none;transform:none}
+.cast-slot:is([data-id="san-back"],[data-id="wooyoung-back"]):not(.empty){flex:0 0 auto}
+.slots-cast:has([data-id="wooyoung-back"]){justify-content:space-around}
+@container (max-aspect-ratio:1/1){
+  .cast-slot[data-id="san-door1-back"]:not(.empty){--back-h:min(80cqh,118cqw)}
+  .cast-slot:is([data-id="san-back"],[data-id="wooyoung-back"]):not(.empty){--back-h:min(66cqh,90cqw)}
+}
+@container (min-aspect-ratio:1/1) and (max-height:520px){
+  .cast-slot:is([data-id="san-back"],[data-id="wooyoung-back"]):not(.empty){--back-h:83cqh}
+  .cast-slot[data-id="san-door1-back"]:not(.empty){--back-h:86cqh;translate:9cqw 0}
+}

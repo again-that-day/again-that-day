@@ -152,7 +152,7 @@ VN.createDays = g => {
     async freephone(s, sig) { setFast(false); try { await free({ ...s, time: scene().time }, sig); } finally { if (!$('.device-wrap').hidden) lower(); } },
     // 뒷모습이 천천히 멀어진다. 사진이 없으면 배경과 발소리만 남는다
     async away(s, sig) {
-      const p = pose(scene().place); cast.replaceChildren(); if (route.characterSprites[s.id].ready) { const f = showSprite(s.id); f.offsetWidth; f.classList.add('leaving'); }
+      const p = pose(scene().place); if (route.characterSprites[s.id].ready) { const f = showSprite(s.id); await wait(700, sig); f.style.animation = 'none'; f.offsetWidth; if (VN.settings.get('motion') !== 'off') f.classList.add('leaving'); } else cast.replaceChildren(); // 앞모습에서 뒷모습으로 돌아선 다음 멀어진다
       VN.sound.play('steps-away'); camera.to([{ ...p, h: p.h * .84 }], 6400); await wait(6400, sig); cast.replaceChildren();
     },
 

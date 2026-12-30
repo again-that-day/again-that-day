@@ -379,7 +379,7 @@ VN.createPlay = route => {
       veil.style.transition = 'opacity 1.9s ease-in'; veil.classList.add('on'); try { await wait(2300, sig); } finally { veil.style.transition = ''; }
     },
     async walk(s, sig) { const p = pose(scene.place); camera.to([{ ...p, h: .74, y: .56 }], 7000); await wait(5200, sig); },
-    async part(s, sig) { const a = showSprite('san-back', 'go-left'), b = showSprite('wooyoung-back', 'go-right'); cast.replaceChildren(a, b); a.offsetWidth; cast.classList.add('parting'); await wait(4200, sig); cast.classList.remove('parting'); cast.replaceChildren(); },
+    async part(s, sig) { const a = showSprite('wooyoung-back', 'go-left'), b = showSprite('san-back', 'go-right'); cast.replaceChildren(a, b); for (const f of [a, b]) f.animate([{ opacity: 0 }, { opacity: 1 }], 500); await wait(900, sig); if (!still()) cast.classList.add('parting'); /* 사진 속 인물이 보는 쪽으로 걸어 나간다 */ await wait(4200, sig); cast.classList.remove('parting'); cast.replaceChildren(); },
     async fadeAlbum(s, sig) {
       const box = node('div', s.stay ? 'fading raised' : 'fading'); collage.replaceChildren(box); collage.classList.add('on');
       const items = st.memories.map(m => cardPicture(m)).slice(0, 8); box.append(...items); await wait(1200, sig);

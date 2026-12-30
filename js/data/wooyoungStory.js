@@ -90,9 +90,9 @@
       'san-snack':  { who: '최산', file: 'assets/sprites/san-snack.webp',  use: '매점, 카페', ready: false, fallback: 'san-seat1' },
       'san-rain':   { who: '최산', file: 'assets/sprites/san-rain.webp',   use: '비 오는 등굣길', ready: false, fallback: 'san-walk1-uniform' },
       'san-quiet':  { who: '최산', file: 'assets/sprites/san-quiet.webp',  use: '컨디션 살피기, 후반 장면', ready: false, fallback: 'san-seat1-listen' },
-      'san-back':   { who: '최산', file: 'assets/sprites/san-back.webp',   use: '귀갓길 뒷모습', ready: false },
+      'san-back':   { who: '최산', file: 'assets/sprites/san-back.webp',   use: '귀갓길 뒷모습', ready: true },
       'pair-photo': { who: '두 사람', file: 'assets/sprites/pair-photo.webp', use: '함께 찍은 사진', ready: false, fallback: 'san-walk1-uniform' },
-      'wooyoung-back': { who: '정우영', file: 'assets/sprites/wooyoung-back.webp', use: '노멀엔딩에서 걸어가는 뒷모습', ready: false },
+      'wooyoung-back': { who: '정우영', file: 'assets/sprites/wooyoung-back.webp', use: '노멀엔딩에서 걸어가는 뒷모습', ready: true },
     },
 
     /* ── 미래가 바뀔 확률의 점수 ── 살핌 기록과 따로 둔다(st.daily). 화면 위에 점수로 보이고, 아래 futureChance 에 더해진다.
