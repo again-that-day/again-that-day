@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>다시, 그날에</title>
+<meta name="claude:search" content="비주얼 노벨 게임 '다시, 그날에'의 메인 타이틀 화면. 벚꽃이 보이는 오후의 교실을 배경으로 손글씨 로고와 START, LOAD, OPTION, 후기 남기기, EXIT 메뉴와 플레이어 프로필이 있고, LOAD에서 저장 기록과 네 가지 엔딩 목록을 본다. START를 누르면 정우영과 최산 중 한 사람을 고르는 캐릭터 선택 화면이 나온다. 비공식 팬창작 게임이며, 정우영 루트는 네 회차와 미니게임, 네 엔딩까지 이어진다. 꽃잎이 흩날리며 커튼이 천천히 흔들린다. 연보라와 페일 핑크 색감의 미연시·학원물 오프닝 화면으로 PC와 모바일 구도가 따로 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7f7eae">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Gowun+Batang&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/title.css">
+<link rel="stylesheet" href="css/select.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/phone.css">
+<link rel="stylesheet" href="css/play.css">
+<link rel="stylesheet" href="css/games.css">
+<link rel="stylesheet" href="css/flashback.css">
+<link rel="stylesheet" href="css/note.css">
+<link rel="stylesheet" href="css/days.css">
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- 배경: 모든 화면이 함께 쓰는 층 -->
+  <div class="scene" aria-hidden="true">
+    <img class="scene-bg" id="scene-bg" alt="">
+    <img class="scene-curtain" id="scene-curtain" alt="">
+    <canvas class="scene-curtain" id="curtain-canvas" hidden></canvas>
+  </div>
+  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+
+  <!-- 화면: 새 화면은 section.screen 을 하나 더하고 js/screens 에 등록 -->
+  <main>
+    <section class="screen title" id="screen-title" aria-label="타이틀">
+      <header class="logo">
+        <svg class="swash wide" viewBox="0 0 1000 420" aria-hidden="true">
+          <path d="M72 296C12 356 74 406 230 402C480 396 690 352 1000 338C692 360 482 405 230 410C56 416-8 362 72 296Z"/>
+          <path d="M520 74C660 26 820 12 985 44C820 20 664 33 520 74Z"/>
+          <path class="star" d="M0-17C1.5-4 4-1.5 13 0C4 1.5 1.5 4 0 17C-1.5 4-4 1.5-13 0C-4-1.5-1.5-4 0-17Z" transform="translate(1026 336)"/>
+          <path class="star" d="M0-17C1.5-4 4-1.5 13 0C4 1.5 1.5 4 0 17C-1.5 4-4 1.5-13 0C-4-1.5-1.5-4 0-17Z" transform="translate(496 82) scale(.62)"/>
+        </svg>
+        <svg class="swash tall" viewBox="0 0 600 560" aria-hidden="true">
+          <path d="M52 420C-8 484 40 540 160 538C320 535 440 510 586 500C442 517 322 543 160 546C22 549-30 490 52 420Z"/>
+          <path d="M300 66C390 24 490 14 590 44C490 22 394 32 300 66Z"/>
+          <path class="star" d="M0-17C1.5-4 4-1.5 13 0C4 1.5 1.5 4 0 17C-1.5 4-4 1.5-13 0C-4-1.5-1.5-4 0-17Z" transform="translate(600 498) scale(.9)"/>
+          <path class="star" d="M0-17C1.5-4 4-1.5 13 0C4 1.5 1.5 4 0 17C-1.5 4-4 1.5-13 0C-4-1.5-1.5-4 0-17Z" transform="translate(278 74) scale(.6)"/>
+        </svg>
+        <h1 id="logo-title"></h1>
+      </header>
+      <p class="tagline" id="tagline"></p>
+      <nav aria-label="메인 메뉴"><ul class="menu" id="menu"></ul></nav>
+      <button class="notice-open" id="notice-open" type="button"></button>
+      <button class="notice-open profile-open" id="profile-open" type="button" hidden></button>
+      <small class="copyright" id="copyright"></small>
+    </section>
+
+    <!-- 최초 접속: 닉네임 정하기 -->
+    <section class="screen hello" id="screen-hello" aria-labelledby="hello-h" hidden>
+      <form class="hello-card" id="hello-form">
+        <h2 id="hello-h">어떻게 불러 드릴까요?</h2>
+        <p>게임에서 사용할 닉네임을 정해 주세요.<br>나중에 타이틀에서 바꿀 수 있어요.</p>
+        <label class="sr" for="hello-name">닉네임</label>
+        <input id="hello-name" type="text" autocomplete="off" enterkeyhint="done" placeholder="닉네임">
+        <button class="review-main" id="hello-start">시작하기</button>
+        <small>회원가입은 필요 없어요. 닉네임과 플레이 기록은 이 기기에만 저장돼요.</small>
+      </form>
+    </section>
+
+    <section class="screen select" id="screen-select" aria-labelledby="select-h" hidden>
+      <h2 id="select-h">SELECT YOUR CHARACTER</h2>
+      <div class="cast" id="cast"></div>
+      <div class="select-foot"><button class="back" id="select-back" data-go="title">BACK</button></div>
+    </section>
+
+    <!-- 두 루트의 첫 장면은 js/screens/wake-scene.js 가 이 안에 만든다 -->
+
+    <!-- 아직 첫 장면이 없는 인물이 보게 되는 자리. 고른 인물의 이름만 보여 준다 -->
+    <section class="screen plain" id="screen-prologue" aria-label="프롤로그" hidden>
+      <p class="plain-lead" id="prologue-lead"></p>
+      <p>프롤로그가 들어올 자리예요.</p>
+      <button class="text-button" data-go="select">인물 다시 고르기</button>
+    </section>
+
+    <section class="screen plain" id="screen-end" aria-label="종료" hidden>
+      <p class="plain-lead">게임을 종료했습니다</p>
+      <p>이제 창을 닫아도 괜찮아요.</p>
+      <button class="text-button" data-go="title">타이틀로 돌아가기</button>
+    </section>
+  </main>
+</div>
+
+<dialog class="panel" id="panel-load" aria-labelledby="load-h">
+  <h2 id="load-h">불러오기</h2>
+  <div class="tabs" role="tablist" aria-label="불러오기 종류">
+    <button role="tab" id="tab-saves" aria-controls="view-saves" aria-selected="true">기록</button>
+    <button role="tab" id="tab-endings" aria-controls="view-endings" aria-selected="false" tabindex="-1">엔딩 <span id="ending-count"></span></button>
+  </div>
+  <div class="view" role="tabpanel" id="view-saves" aria-labelledby="tab-saves"><ul class="slots" id="slots"></ul></div>
+  <div class="view" role="tabpanel" id="view-endings" aria-labelledby="tab-endings" hidden></div>
+  <footer><button class="text-button" data-close>닫기</button></footer>
+</dialog>
+
+<dialog class="panel" id="panel-option" aria-labelledby="option-h">
+  <h2 id="option-h">설정</h2>
+  <form id="option-form"></form>
+  <footer>
+    <button class="text-button" id="fullscreen" hidden>전체 화면</button>
+    <button class="text-button" data-close>닫기</button>
+  </footer>
+</dialog>
+
+<dialog class="panel" id="panel-save" aria-labelledby="save-h">
+  <h2 id="save-h">저장하기</h2>
+  <ul class="slots" id="save-slots"></ul>
+  <p class="panel-note" id="save-note" role="status"></p>
+  <footer><button class="text-button" data-close>닫기</button></footer>
+</dialog>
+
+<dialog class="panel wide" id="panel-log" aria-labelledby="log-h">
+  <h2 id="log-h">대화 기록</h2>
+  <ol class="log-list" id="log-body" tabindex="0"></ol>
+  <footer><button class="text-button" data-close>닫기</button></footer>
+</dialog>
+
+<dialog class="panel wide" id="panel-album" aria-labelledby="album-h">
+  <h2 id="album-h">추억 앨범</h2>
+  <div class="tabs" id="album-tabs" role="tablist" aria-label="앨범 종류">
+    <button role="tab" type="button" data-tab="memories" aria-selected="true">추억</button>
+    <button role="tab" type="button" data-tab="diaries" aria-selected="false">일기장</button>
+    <button role="tab" type="button" data-tab="clues" aria-selected="false">알게 된 것</button>
+    <button role="tab" type="button" data-tab="records" aria-selected="false">지난 기록</button>
+  </div>
+  <div class="album" id="album-body"></div>
+  <footer><button class="text-button" data-close>닫기</button></footer>
+</dialog>
+
+<dialog class="panel wide" id="panel-script" aria-labelledby="script-h">
+  <h2 id="script-h">대본 쓰기</h2>
+  <select id="script-scene" aria-label="장면 고르기"></select>
+  <div class="script-body" id="script-body"></div>
+  <p class="panel-note" id="script-note" role="status"></p>
+  <footer><button class="text-button" id="script-copy" type="button">대본 복사</button><button class="text-button" data-close>닫기</button></footer>
+</dialog>
+
+<dialog class="panel" id="panel-notice" aria-labelledby="notice-h">
+  <h2 id="notice-h"></h2>
+  <div id="notice-body"></div>
+  <footer><button class="text-button" data-close autofocus>닫기</button></footer>
+</dialog>
+
+<dialog class="panel" id="panel-profile" aria-labelledby="profile-h">
+  <h2 id="profile-h">프로필</h2>
+  <div class="profile-head" id="profile-head"><b id="profile-now"></b><button class="text-button" type="button" id="profile-edit">닉네임 바꾸기</button></div>
+  <form class="profile-form" id="profile-form" hidden>
+    <label for="profile-name">새 닉네임</label>
+    <input id="profile-name" type="text" autocomplete="off" enterkeyhint="done" required>
+    <div><button class="text-button" type="button" id="profile-cancel">취소</button><button class="review-main">바꾸기</button></div>
+  </form>
+  <dl class="profile-rows" id="profile-rows"></dl>
+  <div class="profile-links">
+    <button type="button" id="profile-endings"><span>해금한 엔딩</span><b id="profile-ending-count"></b></button>
+    <button type="button" id="profile-album"><span>추억 앨범</span><b id="profile-album-count"></b></button>
+  </div>
+  <p class="profile-note">이 브라우저의 기록을 지우면 프로필과 저장 기록도 함께 사라져요.</p>
+  <footer><button class="text-button" type="button" data-close>닫기</button></footer>
+</dialog>
+
+<dialog class="panel" id="panel-review" aria-labelledby="review-h">
+  <form id="review-form">
+    <h2 id="review-h">후기 남기기</h2>
+    <p class="review-lead">제작자만 볼 수 있어요. 다른 플레이어에게는 공개되지 않아요.</p>
+    <label for="review-name">닉네임 (선택)</label>
+    <input id="review-name" type="text" maxlength="20" autocomplete="off" placeholder="비워 두면 익명으로 보내요">
+    <label class="review-anon"><input id="review-anon" type="checkbox"> 익명으로 보내기</label>
+    <label for="review-text">후기</label>
+    <textarea id="review-text" rows="7"></textarea>
+    <p class="review-count" id="review-count"></p>
+    <input class="review-trap" id="review-trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="review-note" id="review-note" role="status"></p>
+    <footer><button class="text-button" type="button" data-close>닫기</button><button class="review-main" id="review-send">후기 보내기</button></footer>
+  </form>
+  <div class="review-done" id="review-done" hidden>
+    <h2 id="review-done-h" tabindex="-1">후기가 제작자에게 전달되었습니다.</h2>
+    <img class="review-pic" id="review-pic" alt="" hidden>
+    <p class="review-lead" id="review-pic-note" role="status"></p>
+    <button class="review-main review-save" type="button" id="review-save" hidden>후기 카드 저장하기</button>
+    <a class="review-main" id="review-share" target="_blank" rel="noopener noreferrer">𝕏에 내 후기 공유하기</a>
+    <p class="review-lead">게시물 작성 화면이 열려요. 확인한 뒤 직접 올려 주세요.</p>
+    <footer><button class="text-button" type="button" data-close>닫기</button></footer>
+  </div>
+</dialog>
+
+<dialog class="panel small" id="panel-exit" aria-labelledby="exit-h">
+  <h2 id="exit-h">게임을 종료할까요?</h2>
+  <footer>
+    <button class="text-button" data-close autofocus>아니요</button>
+    <button class="text-button" id="exit-yes">종료하기</button>
+  </footer>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/music.js"></script>
+<script src="js/fx/petals.js"></script>
+<script src="js/fx/curtain.js"></script>
+<script src="js/screens/title.js"></script>
+<script src="js/route.js"></script>
+<script src="js/screens/select.js"></script>
+<script src="js/fx/camera.js"></script>
+<script src="js/ui/talk.js"></script>
+<script src="js/ui/phone.js"></script>
+<script src="js/data/wooyoungRoute.js"></script>
+<script src="js/data/wooyoungStory.js"></script>
+<script src="js/data/wooyoungDays.js"></script>
+<script src="js/data/wooyoungTemp.js"></script>
+<script src="js/data/sanRoute.js"></script>
+<script src="js/screens/wake-scene.js"></script>
+<script src="js/screens/routes.js"></script>
+<script src="js/games/icons.js"></script>
+<script src="js/games/games.js"></script>
+<script src="js/games/more.js"></script>
+<script src="js/play/script.js"></script>
+<script src="js/play/places.js"></script>
+<script src="js/screens/endings.js"></script>
+<script src="js/screens/panels.js"></script>
+<script src="js/screens/review.js"></script>
+<script src="js/fx/tears.js"></script>
+<script src="js/fx/drops.js"></script>
+<script src="js/ui/note.js"></script>
+<script src="js/play/flashback.js"></script>
+<script src="js/ui/device.js"></script>
+<script src="js/play/days.js"></script>
+<script src="js/play/play.js"></script>
+<script src="js/screens/profile.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* 색과 글꼴은 여기서만 바꾸면 전체에 적용됩니다. */
+@font-face{font-family:"Logo Hand";src:url(../assets/fonts/logo-full.woff2) format("woff2");font-display:block}
+/* 현재 제목과 인물 이름 글자만 담은 가벼운 파일. 제목이나 이름을 바꾸면 위의 전체 글꼴이 자동으로 쓰입니다. */
+@font-face{font-family:"Logo Hand";src:url(../assets/fonts/logo-title.woff2) format("woff2");font-display:block;unicode-range:U+20,U+2C,U+B2E4,U+C2DC,U+ADF8,U+B0A0,U+C5D0,U+C815,U+C6B0,U+C601,U+CD5C,U+C0B0}
+
+:root{
+  color-scheme:light;
+  --white:#fffafd;
+  --mist:#ece6f3;      /* 패널 바탕 */
+  --pink:#f3d3e1;      /* 페일 핑크 */
+  --blue:#a9b2d8;      /* 흐린 블루 */
+  --lavender:#8482b2;  /* 연보라 */
+  --dusk:#4b4a78;      /* 그림자, 패널 글씨 */
+  --shade:rgba(66,60,110,.5);
+
+  --font-logo:"Logo Hand","Nanum Pen Script",cursive;
+  --font-menu:"Cormorant Garamond","Gowun Batang",Georgia,serif;
+  --font-body:"Gowun Batang","Nanum Myeongjo",serif;
+}

@@ -1,0 +1,9 @@
+# 글 파일은 어느 컴퓨터에서나 같은 줄바꿈을 쓴다
+* text=auto eol=lf
+
+# 그림, 소리, 글꼴은 바꾸지 않는다
+*.webp binary
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.woff2 binary

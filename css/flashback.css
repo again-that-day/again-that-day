@@ -1,0 +1,60 @@
+/* 회상 */
+.recall{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.recall-dark{position:absolute;inset:0;background:#1d1c30;opacity:0}
+.recall-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(60cqmax 46cqh at 50% 104%,rgba(214,222,246,.5),rgba(180,190,226,.16) 55%,transparent 76%)}
+.recall-glow.ring{animation:ring-light 2s ease-in-out}
+@keyframes ring-light{12%,58%{opacity:1}100%{opacity:0}}
+.recall-phone{position:absolute;inset:0;display:none;place-items:center;filter:grayscale(1);transition:filter .7s,opacity .6s}
+.recall-phone.on{display:grid}
+.recall-phone.soft{filter:grayscale(1) blur(5px)}
+.recall-phone.off{opacity:0}
+.recall-phone .phone{pointer-events:none}
+.recall-phone .chat{background:#a9acc4}
+.recall-phone .chat header,.recall-phone .chat footer{background:#bcbccd}
+.recall-phone .reply-field{display:block;opacity:.6}
+.recall-phone .log{display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+.recall-phone .mine{display:flex;flex-direction:row-reverse;align-items:flex-end;gap:7px;margin-top:6px}
+.unread{font-style:normal;font-size:13px;line-height:1.4;color:var(--dusk)}
+/* 기억나지 않는 말: 글자 대신 번진 자국만 보인다 */
+.smudge{position:relative;min-height:42px}
+.smudge::before{content:"";position:absolute;inset:16px 15px;border-radius:5px;background:rgba(75,74,120,.5);filter:blur(4px)}
+.recall-skip{position:absolute;z-index:4;right:calc(max(12px,1.6cqw) + 72px);top:max(10px,1.6cqh);min-width:64px;min-height:44px;padding:0 14px;background:rgba(62,60,100,.62);border-radius:3px;font-size:15px}
+.recall-skip:hover{background:var(--dusk)}
+.recall-skip[hidden]{display:none}
+/* 잠들 때: 눈꺼풀이 천천히 내려온다 */
+.lids[data-eyes=closing] i{transition:translate 2.8s cubic-bezier(.5,0,.6,1)}
+.recall:not([hidden])~.advance{outline-color:transparent!important}
+
+/* 지난 대화를 직접 올려 보는 휴대폰 */
+.recall.touch{z-index:2}
+.recall.touch .recall-phone .log,.recall.touch .recall-phone footer button{pointer-events:auto}
+.recall-phone.reading{filter:grayscale(.82)}
+.recall-phone.reading.soft{filter:grayscale(.82) blur(5px)}
+.reading .phone-screen{background:#a9acc4}
+.reading .phone-screen::before{display:none}
+.reading .chat{animation:none}
+.reading .log{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none}
+.reading .log::-webkit-scrollbar{display:none}
+.reading .log:focus-visible{outline-offset:-4px}
+.reading .log li{animation:none}
+.reading .mine.sent{justify-content:flex-start}
+.reading .chat footer{min-height:77px}
+.recall-next{display:block;width:100%;min-height:46px;color:var(--dusk);border-bottom:1px solid var(--dusk);transition:opacity .8s}
+.recall-next[disabled]{opacity:0}
+.phone-asleep{position:absolute;z-index:6;inset:0;background:#15141f;pointer-events:none;transition:opacity .7s}
+.phone-asleep.on{opacity:0}
+.scroll-hint{position:absolute;z-index:4;left:50%;top:112px;translate:-50% 0;padding:7px 16px;border-radius:16px;background:rgba(62,60,100,.72);color:var(--white);font-size:14px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.scroll-hint.seen{opacity:0}
+
+/* 액정 위의 눈물방울 */
+.tear-layer{position:absolute;z-index:3;inset:0;overflow:hidden;pointer-events:none}
+.tear-layer *{pointer-events:none!important;animation:none}
+.tear-drop,.tear-fall{position:absolute;left:0;top:0}
+.tear-body{position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(40,40,70,.26)}
+.tear-body>.chat{position:absolute;inset:auto;right:auto;bottom:auto}
+.tear-body .log{overflow:hidden}
+.tear-lens{position:absolute;inset:0;overflow:hidden;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent 92%);mask:radial-gradient(closest-side,#000 62%,transparent 92%)}
+.tear-lens>.chat{position:absolute;inset:auto}
+.tear-shine{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 1px 2px 4px rgba(52,50,90,.26),inset -1px -2px 4px rgba(255,255,255,.55)}
+.tear-shine::before{content:"";position:absolute;left:25%;top:20%;width:15%;height:9%;border-radius:50%;rotate:-28deg;background:rgba(255,255,255,.7);filter:blur(.8px)}
+.tear-fall{border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.8),rgba(214,220,240,.35) 45%,rgba(90,92,130,.3))}

@@ -1,0 +1,36 @@
+/* 공책 쪽지 */
+@font-face{font-family:"San Hand";src:url(../assets/fonts/note-san.woff2) format("woff2");font-display:block}
+.note-wrap{position:absolute;inset:0;display:grid;align-items:center;justify-items:end;padding:0 max(24px,7cqw) 0 0;pointer-events:none;perspective:1400px}
+.slip{--rows:6;--line:44px;position:relative;width:min(560px,43cqw);height:calc(var(--rows)*var(--line));color:#4a4a5c;transform-style:preserve-3d;filter:drop-shadow(0 6px 10px rgba(52,50,90,.24))}
+.note-sheet,.note-fold .back{background:#fcf9f2 linear-gradient(90deg,transparent 45px,#eec3cf 45px 46.5px,transparent 46.5px);background-color:#fcf9f2}
+.note-sheet{position:absolute;left:0;right:0;top:0;height:calc(var(--rows)*var(--line));background-image:linear-gradient(90deg,transparent 45px,#eec3cf 45px 46.5px,transparent 46.5px),repeating-linear-gradient(transparent 0 calc(var(--line) - 1.5px),#bccae6 calc(var(--line) - 1.5px) var(--line))}
+/* 스프링에서 뜯어낸 자국 */
+.note-sheet::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:12px;background:radial-gradient(circle at 50% 50%,#cfcbdc 0 4.5px,transparent 5px) 0 0/12px calc(var(--line)*1)}
+.note-text{position:absolute;left:62px;right:22px;top:var(--line);margin:0;font:400 38px/44px "Logo Hand","San Hand",cursive;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:.01em}
+.slip[data-from=san]{color:#3f4d8c}
+.slip[data-from=san] .note-text{font:400 32px/44px "San Hand","Logo Hand",cursive}
+.note-text>span{white-space:nowrap}
+.note-text span span{display:inline-block;opacity:0;clip-path:inset(-20% 100% -20% -10%)}
+.note-text span span.on{opacity:1;clip-path:inset(-20% -20% -20% -10%);transition:clip-path .16s linear}
+.note-pencil{position:absolute;left:62px;top:var(--line);width:78px;height:78px;margin-top:-78px;transition:translate .09s linear,opacity .35s}
+.note-pencil svg{display:block;width:100%;height:100%;animation:scribble .24s ease-in-out infinite alternate}
+.note-pencil.off{opacity:0}
+@keyframes scribble{from{translate:0 -2px;rotate:-1.5deg}to{translate:2px 3px;rotate:2deg}}
+.note-folds,.note-fold{position:absolute;inset:0;transform-style:preserve-3d}
+.note-fold{height:calc(var(--rows)*var(--line)/3);inset:auto 0 auto 0;top:calc(var(--rows)*var(--line)/3*var(--i))}
+.note-fold[data-i="0"]{--i:0;transform-origin:50% 100%;z-index:2}
+.note-fold[data-i="1"]{--i:1}
+.note-fold[data-i="2"]{--i:2;transform-origin:50% 0;z-index:1}
+.note-fold>.front,.note-fold>.back{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.note-fold>.back{transform:rotateX(180deg);background:linear-gradient(180deg,#f3eee3,#fbf7ee 60%,#ece6da)}
+.note-fold[data-i="0"]>.back{transform:rotateX(180deg) translateZ(1px)}
+/* 쪽지가 있는 동안 최산은 옆(세로 화면에서는 위)으로 비켜 선다 */
+.play .slots-cast{transition:opacity .4s,translate .7s ease}
+.play.noting .slots-cast{translate:-26cqw 0}
+@media (max-aspect-ratio:1/1){
+  .note-wrap{align-items:end;justify-items:center;padding:0 0 calc(max(16px,2cqh) + 62px)}
+  .slip{width:min(92cqw,460px)}
+  .play.noting .slots-cast{translate:0 -20cqh}
+  .play.noting .cast-slot.empty{height:32cqh;margin-bottom:26cqh}
+}
+@media (max-height:480px){.slip{scale:.8}}

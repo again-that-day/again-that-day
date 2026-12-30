@@ -1,0 +1,31 @@
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--lavender);color:var(--white);font:16px/1.6 var(--font-body);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+
+.stage{position:relative;height:100%;overflow:hidden;overflow:clip;container-type:size;user-select:none;-webkit-user-select:none}
+
+/* 배경 그림과 커튼이 항상 같은 크기로 화면을 덮도록 한 상자에 담는다 */
+.scene{position:absolute;--w:max(100cqw,calc(100cqh*var(--ratio)));--ratio:16/9;width:var(--w);aspect-ratio:var(--ratio);left:calc((100cqw - var(--w))*var(--focus,.5));top:50%;transform:translateY(-50%)}
+.scene>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+.petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-aspect-ratio:1/1){.scene{--ratio:9/16}}
+
+.screen{position:absolute;inset:0;opacity:1;transition:opacity .7s ease}
+.screen.away{opacity:0;pointer-events:none}
+
+.plain{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;background:rgba(75,74,120,.8)}
+.plain p{margin:0}
+.plain .plain-lead{font-size:clamp(22px,3cqw,34px)}
+.plain .text-button{margin-top:28px}
+
+.text-button{min-height:44px;padding:8px 18px;border-bottom:1px solid currentColor;transition:background .25s}
+.text-button:hover{background:rgba(243,211,225,.28)}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:4px}
+
+/* 처음 열릴 때 한 번, 옅은 안개가 걷히듯 */
+.stage::after{content:"";position:absolute;inset:0;background:var(--mist);pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.stage.loading::after{opacity:1}
+
+.still *,.still .stage::after{transition-duration:.01ms!important;animation:none!important}
